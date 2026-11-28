@@ -146,6 +146,6 @@ report mean ± std across folds
 ```
 
 The `std` across folds tells you whether a model is *reliably* better or just
-got a good split`.
+got a good split.
 
 ---
