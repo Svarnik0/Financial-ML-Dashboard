@@ -121,10 +121,6 @@ python compare_models.py                 # real data (needs Yahoo access)
 __SYNTHETIC__=1 python compare_models.py  # offline smoke test, fake data
 ```
 
-Or use the **"Model Comparison"** panel I added to the Streamlit dashboard: pick
-a ticker and which models to run, and it shows the leaderboard and each model's
-actual-vs-predicted chart.
-
 ### A note on what you'll see
 On a pure random walk (the synthetic smoke test), **all models sit right on top
 of the no-change baseline** — RMSE ~equal, directional accuracy ~0.50, R² ~0.
@@ -136,7 +132,7 @@ return targets — noted in the code.
 
 ---
 
-## 4. Walk-forward validation (the next thing I'd implement)
+## 4. Walk-forward validation
 
 Replace the single split with:
 
@@ -150,18 +146,6 @@ report mean ± std across folds
 ```
 
 The `std` across folds tells you whether a model is *reliably* better or just
-got a good split. I left this out of the first pass to keep the diff focused —
-say the word and I'll wire it into `compare_models.py`.
+got a good split`.
 
 ---
-
-## 5. Suggested order of work
-
-1. Add a sentiment feature from the existing news feed.
-2. Add walk-forward validation to `compare_models.py`.
-3. Run the bake-off on 5–10 tickers; keep whatever beats the baseline.
-4. Ensemble the survivors.
-5. Only then spend time tuning the Transformer/LSTM depth & width.
-
-Architecture is step 5 for a reason — on this problem, data and evaluation
-discipline move the needle far more than swapping LSTM for a Transformer.
