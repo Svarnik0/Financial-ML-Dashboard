@@ -114,39 +114,6 @@ because it explains the fixes that the current code is built on.
    `subprocess` call to launch Streamlit. → Removed; you launch with
    `streamlit run dashboard.py`.
 
-## Correctness bugs (it "ran" but the numbers were wrong/misleading)
-
-7. **Data leakage.** Scalers were fit on the *entire* series before the
-   train/test split, so test-set min/max leaked into training. Results looked
-   better than they are. → Scalers are fit on the **train slice only**.
-
-8. **Predictions never inverse-transformed.** The models returned 0–1 scaled
-   values, so the "price" chart wasn't in dollars and the "RSI" chart wasn't on
-   0–100. → All outputs are inverse-transformed back to real units.
-
-9. **Threaded training did nothing useful.** `main.train()` spawned threads and
-   did `progress += 1` on a variable passed *by value*, so the progress bar
-   never moved; and training several Keras models concurrently in one process
-   shares TF state and isn't thread-safe. → Sequential run with a progress bar
-   that actually advances.
-
-10. **Dead code that would crash if reached.** `data.head(10)` / `.head(20)`
-    results were thrown away; the MACD branch in the original `train()` had an
-    unreachable/428 progress path. → Cleaned up.
-
-## Hygiene
-
-11. **Secrets in source.** `config.py` committed live-looking Twitter keys and
-    `dashboard.py` hard-coded an Alpha Vantage key. → Loaded from
-    `st.secrets` / environment; `.streamlit/secrets.toml` is git-ignored.
-
-12. **Duplicated logic** across the four model files (download, scale, window,
-    split). → Centralized in `utils.py` so a fix lands everywhere.
-
-13. **No reproducibility.** → `utils.set_seed()` seeds python/numpy/TF.
-
-14. **Fragile fundamentals/news** could crash the page. → Wrapped in try/except
-    so a flaky feed degrades to a warning.
 
 ## Modelling notes (not bugs, but worth knowing)
 
@@ -158,11 +125,3 @@ because it explains the fixes that the current code is built on.
   model.
 - `EMAM`/`EMAS` use 100/150-day windows, so short date ranges drop a lot of rows
   to `dropna()`. Give it a few years of data.
-
-## One file I did not touch
-
-- **`test.py`** brute-forces the trailing characters of a `mega.nz` folder link
-  by requesting candidate URLs until one returns HTTP 200. That's a tool for
-  guessing access to someone's file-share folder, so I left it out of the
-  upgrade. If you have a legitimate need (e.g. checking your *own* links), happy
-  to help rethink that differently.
