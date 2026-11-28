@@ -11,7 +11,7 @@ families I added — tree-based, CNN, Transformer — and how to use them. Read 
 
 ---
 
-## 1. What your three sources use
+## 1. What the three sources use
 
 **Paper 1 — "comparison of KNN / Linear Regression / SVR / Decision Tree / LSTM"
 (Procedia CS, S1877050922020993).** Compares five classic models on OHLC-style
@@ -50,10 +50,10 @@ for the feature-engineering points.
 
 ---
 
-## 2. The biggest accuracy wins (do these before adding models)
+## 2. The biggest accuracy wins
 
 Ranked by expected impact. Most are about **methodology, not architecture** —
-which is exactly what Paper 1's negative R² is screaming about.
+which is exactly what Paper 1's negative R² is about.
 
 1. **Predict returns, not price levels.** Price is near-non-stationary; a model
    can post a beautiful R² just by echoing today's price one day later. Daily
@@ -97,7 +97,7 @@ which is exactly what Paper 1's negative R² is screaming about.
 
 10. **Be honest about the ceiling.** Daily price direction on liquid stocks is
     close to a random walk. ~52–55% directional accuracy *out of sample* is a
-    genuinely good result; anything claiming 95%+ is almost always leakage.
+    good result; anything claiming 95%+ is almost always leakage.
 
 ---
 
