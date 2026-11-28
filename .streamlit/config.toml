@@ -1,0 +1,16 @@
+# Streamlit theme — dark "fintech terminal" (violet / pink)
+# Colors are kept in sync with the injected CSS in dashboard.py.
+
+[theme]
+base = "dark"
+primaryColor = "#a855f7"              # violet accent
+backgroundColor = "#080610"           # near-black, purple undertone
+secondaryBackgroundColor = "#140f22"  # cards / sidebar surface
+textColor = "#ece8f4"                 # high-contrast off-white
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

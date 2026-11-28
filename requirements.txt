@@ -1,0 +1,25 @@
+# LOWER BOUNDS that work on both an older stack (Python 3.10, TensorFlow ~2.9 /
+# Keras 2, numpy 1.x, pandas 1.x — confirmed working) and a modern one (numpy 2.x,
+# pandas 2-3, TF 2.16+ / Keras 3). You do NOT need to upgrade a working setup.
+# Use Python 3.10 or newer.
+
+# --- core (dashboard) --------------------------------------------------------
+numpy>=1.23
+pandas>=1.5
+scikit-learn>=1.0
+yfinance>=0.2.51      # needs a version new enough to work against current Yahoo
+tensorflow>=2.9       # CNN-LSTM price forecasts; ships Keras (tensorflow-cpu without a GPU)
+streamlit>=1.20       # tested on 1.41 and 1.67
+xgboost>=1.6          # momentum strategy + volatility models (falls back to scikit-learn)
+
+# --- news & sentiment --------------------------------------------------------
+feedparser>=6.0       # RSS/Atom aggregator (news_feeds.py)
+requests>=2.28        # feed downloads
+vaderSentiment>=3.3   # fast fallback sentiment scorer
+torch>=2.1            # FinBERT (CPU-only build on Windows; ~200 MB)
+transformers>=4.40    # FinBERT: model downloads once (~440 MB), runs locally, no API key
+
+# Notes
+# - pandas_ta is intentionally NOT required (it breaks on numpy 2.x); RSI/EMA/MACD
+#   are computed in utils.py with plain pandas.
+# - The scripts in test/ need nothing beyond the packages above.
