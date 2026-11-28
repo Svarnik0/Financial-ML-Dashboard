@@ -120,7 +120,7 @@ because it explains the fixes that the current code is built on.
 - On near-random-walk price data, an LSTM tends to learn **persistence** (predict
   ≈ last value). The charts will look like a lagged copy of the input. That's
   expected, not a sign the code is wrong — beating a naïve baseline on raw prices
-  is genuinely hard. Consider predicting **returns** rather than price levels,
+  is hard. Consider predicting **returns** rather than price levels,
   and comparing against a naïve "tomorrow = today" baseline before trusting any
   model.
 - `EMAM`/`EMAS` use 100/150-day windows, so short date ranges drop a lot of rows
